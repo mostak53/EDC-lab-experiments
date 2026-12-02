@@ -1,0 +1,6 @@
+{
+  "name": "CSE 216 Virtual 3D Electronics Lab",
+  "description": "Interactive 3D virtual breadboard and instrumentation workbench for practicing and troubleshooting CSE 216 Electronic Devices and Circuits experiments (3, 4, 5, 6, 7, and 9).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

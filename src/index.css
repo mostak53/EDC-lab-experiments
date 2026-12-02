@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #0b0f17;
+    color: #e6ecf5;
+  }
+}
+
+/* Precision range slider styling for lab instruments */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #1e293b;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #06b6d4;
+  border: 1px solid #67e8f9;
+  cursor: pointer;
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #06b6d4;
+  border: 1px solid #67e8f9;
+  cursor: pointer;
+}
+
+/* Custom thin scrollbars for drawer panels */
+.lab-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.lab-scroll::-webkit-scrollbar-track {
+  background: #0d131f;
+}
+.lab-scroll::-webkit-scrollbar-thumb {
+  background: #273549;
+  border-radius: 3px;
+}
+.lab-scroll::-webkit-scrollbar-thumb:hover {
+  background: #384b66;
+}
