@@ -35,7 +35,7 @@ An interactive 3D Electronics Workbench built with **React**, **TypeScript**, **
 ## Getting Started Locally
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) v18 or higher (v20 recommended)
+- [Node.js](https://nodejs.org/) v20.19+ or v22+ (v22 recommended)
 
 ### Installation & Development
 
@@ -67,7 +67,7 @@ This repository includes a ready-to-use GitHub Actions workflow at `.github/work
 1. Push this repository to GitHub on the `main` branch.
 2. In your GitHub repository, open **Settings → Pages**.
 3. Under **Build and deployment → Source**, choose **GitHub Actions**.
-4. Every push to `main` automatically runs `npm ci && npm run build` and deploys the `dist/` bundle to your GitHub Pages URL.
+4. Every push to `main` automatically runs `npm install && npm run build` on Node 22 and deploys the `dist/` bundle to your GitHub Pages URL.
 
 ## Project Structure
 
