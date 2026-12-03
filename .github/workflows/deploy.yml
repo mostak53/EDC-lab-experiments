@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -36,8 +37,10 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
-      - name: Add .nojekyll for static asset serving
-        run: touch dist/.nojekyll
+      - name: Prepare GitHub Pages static files
+        run: |
+          touch dist/.nojekyll
+          cp dist/index.html dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

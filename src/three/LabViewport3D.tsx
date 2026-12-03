@@ -225,10 +225,16 @@ export const LabViewport3D: React.FC<LabViewport3DProps> = ({
       }
     })();
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
-      powerPreference: 'high-performance',
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      setWebglLost(true);
+      return;
+    }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
@@ -573,7 +579,7 @@ export const LabViewport3D: React.FC<LabViewport3DProps> = ({
       renderer.compile(scene, camera);
     }
 
-    // Resize observer
+    // Resize observer + window resize listener
     const onResize = () => {
       const w = container.clientWidth || window.innerWidth;
       const h = Math.max(1, container.clientHeight || window.innerHeight);
@@ -583,6 +589,8 @@ export const LabViewport3D: React.FC<LabViewport3DProps> = ({
       requestRender();
     };
     window.addEventListener('resize', onResize);
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
+    resizeObserver?.observe(container);
 
     // Helper to raycast client coordinates onto breadboard or binding posts
     const getHitTerminal = (clientX: number, clientY: number, mainOnly = false): { terminal: TerminalPoint | null; worldPoint: THREE.Vector3 | null } => {
@@ -867,6 +875,7 @@ export const LabViewport3D: React.FC<LabViewport3DProps> = ({
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       window.removeEventListener('resize', onResize);
+      resizeObserver?.disconnect();
       window.removeEventListener('pointerup', onPointerUp);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
